@@ -1,0 +1,55 @@
+name: repetitive_genomes
+
+binary: ./build/suffixseed
+
+# Genomes selected for high repetitive content (r << n in BWT runs).
+#
+# Downloads (run once before benchmarking):
+#   curl -sL "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000962.3&rettype=fasta&retmode=text" -o data/samples/mtb_h37rv.fa
+#   curl -sL "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=AL935263&rettype=fasta&retmode=text"   -o data/samples/lplantarum.fa
+#   curl -sL "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=AL844509.2&rettype=fasta&retmode=text"  -o data/samples/pfalciparum_chr13.fa
+#
+# Repeat characteristics:
+#   mtb_h37rv        ~4.4 Mb  — CRISPR direct repeats (3 loci), IS6110 transposons (up to 20 copies)
+#   lplantarum       ~3.3 Mb  — ISP1 (8-10 copies) and ISP2 (4-5 copies) insertion sequences
+#   pfalciparum_chr13 ~3.3 Mb — var gene subtelomeric repeats, rif/stevor gene families
+
+datasets:
+  - id: mtb_h37rv
+    fasta: data/samples/mtb_h37rv.fa
+    index_out: data/index/mtb_h37rv
+
+  - id: lplantarum
+    fasta: data/samples/lplantarum.fa
+    index_out: data/index/lplantarum
+
+  - id: pfalciparum_chr13
+    fasta: data/samples/pfalciparum_chr13.fa
+    index_out: data/index/pfalciparum_chr13
+
+  # Synthetic tandem repeat for baseline comparison
+  - id: synthetic_rep_500kb
+    fasta: data/samples/synthetic_repetitive.fa
+    index_out: data/index/synthetic_rep
+
+exact_queries:
+  # M. tuberculosis H37Rv first 20 bp (unique in genome)
+  - pattern: TTGACCGATGACCCCGGTTC
+    description: "mtb first 20bp (1 hit)"
+  # L. plantarum WCFS1 first 20 bp (unique in genome)
+  - pattern: GTGCTGGAACGTAATGACTT
+    description: "lplantarum first 20bp (1 hit)"
+  # P. falciparum chr13 — telomeric TTAGGG-like repeat; 28 hits, demonstrating repetition
+  - pattern: TAAACCCTGAACCCTAAACC
+    description: "P.falciparum telomeric-like repeat (28 hits)"
+  # Absent pattern control
+  - pattern: ZZZZZZZZZZZZZZZZZ
+    description: "absent pattern (0 hits)"
+
+approx_queries:
+  reads: data/samples/reads_mtb_h37rv.fa
+  k: 15
+  band: 8
+  edit_threshold: 0
+
+repeats: 3

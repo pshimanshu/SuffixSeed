@@ -1,0 +1,102 @@
+name: scaling_benchmark
+
+binary: ./build/suffixseed
+
+# Eleven reference genomes spanning 6 orders of magnitude:
+#   phiX174              ~5.4 kb   (baseline, viral)
+#   lambda_phage        ~48.5 kb   (viral)
+#   mycoplasma         ~580.1 kb   (bacterial, minimal genome)
+#   ecoli_k12            ~4.6 MB   (gram-negative reference)
+#   mtb_h37rv            ~4.4 MB   (repetitive: IS6110 transposons, 3 CRISPR loci)
+#   lplantarum           ~3.3 MB   (repetitive: ISP1/ISP2 insertion sequences)
+#   pfalciparum_chr13    ~2.9 MB   (repetitive: var/rif gene families, telomeric repeats)
+#   human_chr1         ~248 MB   (GRCh38; SINEs/LINEs/segmental dups; peaks ~4 GB RAM)
+#   grape               ~490 MB   (Vitis vinifera PN40024 12X.v2; LTR retrotransposons; peaks ~9 GB RAM)
+#   sorghum             ~730 MB   (BTx623 NCBIv3; 80% TE content; peaks ~13 GB RAM)
+#   zebrafish           ~1.4 GB   (GRCz11 full; 25 chr + scaffolds;  peaks ~15 GB RAM)
+# Plus one synthetic 500 kb tandem-repeat for compression-ratio reference.
+#
+# Download all with: bash scripts/download_genomes.sh
+
+datasets:
+  - id: phiX174
+    fasta: data/samples/phiX174.fa
+    index_out: data/index/phiX174
+
+  - id: lambda_phage
+    fasta: data/samples/lambda_phage.fa
+    index_out: data/index/lambda
+
+  - id: mycoplasma
+    fasta: data/samples/mycoplasma.fa
+    index_out: data/index/mycoplasma
+
+  - id: ecoli_k12
+    fasta: data/samples/ecoli_k12.fa
+    index_out: data/index/ecoli_k12
+
+  - id: mtb_h37rv
+    fasta: data/samples/mtb_h37rv.fa
+    index_out: data/index/mtb_h37rv
+
+  - id: lplantarum
+    fasta: data/samples/lplantarum.fa
+    index_out: data/index/lplantarum
+
+  - id: pfalciparum_chr13
+    fasta: data/samples/pfalciparum_chr13.fa
+    index_out: data/index/pfalciparum_chr13
+
+  - id: synthetic_rep_500kb
+    fasta: data/samples/synthetic_repetitive.fa
+    index_out: data/index/synthetic_rep
+
+  - id: human_chr1
+    fasta: data/samples/human_chr1.fa
+    index_out: data/index/human_chr1
+
+  - id: grape
+    fasta: data/samples/grape.fa
+    index_out: data/index/grape
+
+  - id: sorghum
+    fasta: data/samples/sorghum.fa
+    index_out: data/index/sorghum
+
+  - id: zebrafish
+    fasta: data/samples/zebrafish.fa
+    index_out: data/index/zebrafish
+
+exact_queries:
+  - pattern: GAGTTTTATCGCTTCC
+    description: "phiX174 first 16bp"
+  - pattern: GGGCGGCGACCTCGCGGGTT
+    description: "lambda first 20bp"
+  - pattern: TAAGTTATTATTTAGTTAAT
+    description: "mycoplasma first 20bp"
+  - pattern: AGCTTTTCATTCTGACTGCA
+    description: "ecoli first 20bp"
+  - pattern: TTGACCGATGACCCCGGTTC
+    description: "mtb H37Rv first 20bp"
+  - pattern: GTGCTGGAACGTAATGACTT
+    description: "L.plantarum WCFS1 first 20bp"
+  - pattern: TAAACCCTGAACCCTAAACC
+    description: "P.falciparum chr13 telomeric repeat (28 hits)"
+  - pattern: ACGTACGTACGTACGTACGT
+    description: "20-mer from synthetic repetitive (many hits)"
+  - pattern: GGCCGGGCGCGGTGGCTCACG
+    description: "Alu consensus core (abundant SINE in human, hits in chr1)"
+  - pattern: TTAGGGTTAGGGTTAGGGTTAGGG
+    description: "human telomeric repeat (TTAGGG)x4"
+  - pattern: ATCGATCGATCGATCGATCG
+    description: "zebrafish DR repeat core"
+  - pattern: ZZZZZZZZZZZZZZZZZ
+    description: "absent pattern (0 hits)"
+
+approx_queries:
+  reads: data/samples/reads_ecoli_k12.fa
+  k: 15
+  band: 8
+  edit_threshold: 0
+
+repeats: 3

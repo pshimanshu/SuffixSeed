@@ -1,0 +1,12 @@
+function(add_ss_test name)
+    add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE ss_core Catch2::Catch2WithMain)
+    add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+add_ss_test(test_io)
+add_ss_test(test_suffix_array)
+add_ss_test(test_bwt)
+add_ss_test(test_exact_search)
+add_ss_test(test_rle_bwt)
+add_ss_test(test_approx_search)

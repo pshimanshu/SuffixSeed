@@ -1,0 +1,135 @@
+name: local_samples_benchmark
+
+binary: ./build/suffixseed
+
+# Local-machine benchmark set.
+# These datasets are run sequentially by scripts/benchmark.py. Large genomes
+# that exceed this machine's memory budget are intentionally excluded:
+# human_chr1, grape, and zebrafish.
+
+datasets:
+  - id: phiX174
+    fasta: data/samples/phiX174.fa
+    index_out: data/index/phiX174
+
+  - id: lambda_phage
+    fasta: data/samples/lambda_phage.fa
+    index_out: data/index/lambda
+
+  - id: mycoplasma
+    fasta: data/samples/mycoplasma.fa
+    index_out: data/index/mycoplasma
+
+  - id: ecoli_k12
+    fasta: data/samples/ecoli_k12.fa
+    index_out: data/index/ecoli_k12
+
+  - id: mtb_h37rv
+    fasta: data/samples/mtb_h37rv.fa
+    index_out: data/index/mtb_h37rv
+
+  - id: lplantarum
+    fasta: data/samples/lplantarum.fa
+    index_out: data/index/lplantarum
+
+  - id: pfalciparum_chr13
+    fasta: data/samples/pfalciparum_chr13.fa
+    index_out: data/index/pfalciparum_chr13
+
+  - id: synthetic_rep_500kb
+    fasta: data/samples/synthetic_repetitive.fa
+    index_out: data/index/synthetic_rep
+
+  - id: sorghum
+    fasta: data/samples/sorghum.fa
+    index_out: data/index/sorghum
+
+exact_queries:
+  - pattern: GAGTTTTATCGCTTCC
+    description: "phiX174 first 16bp"
+  - pattern: GGGCGGCGACCTCGCGGGTT
+    description: "lambda first 20bp"
+  - pattern: TAAGTTATTATTTAGTTAAT
+    description: "mycoplasma first 20bp"
+  - pattern: AGCTTTTCATTCTGACTGCA
+    description: "ecoli first 20bp"
+  - pattern: TTGACCGATGACCCCGGTTC
+    description: "mtb H37Rv first 20bp"
+  - pattern: GTGCTGGAACGTAATGACTT
+    description: "L.plantarum WCFS1 first 20bp"
+  - pattern: TAAACCCTGAACCCTAAACC
+    description: "P.falciparum chr13 telomeric repeat"
+  - pattern: ACGTACGTACGTACGTACGT
+    description: "20-mer from synthetic repetitive"
+  - pattern: GATTACAGATTACAGATTACAGATTACA
+    description: "long 28bp control query"
+  - pattern: TTGACCGATGACCCCGGTTCAGCT
+    description: "long 24bp bacterial query"
+  - pattern: ZZZZZZZZZZZZZZZZZ
+    description: "absent pattern (0 hits)"
+
+approx_queries:
+  - description: "phiX174 sampled reads"
+    datasets: [phiX174]
+    reads: data/samples/reads_phiX174.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+  - description: "lambda synthetic reads"
+    datasets: [lambda_phage]
+    reads: data/samples/reads_lambda.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+  - description: "mycoplasma synthetic reads"
+    datasets: [mycoplasma]
+    reads: data/samples/reads_mycoplasma.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+  - description: "ecoli synthetic reads"
+    datasets: [ecoli_k12]
+    reads: data/samples/reads_ecoli_k12.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+  - description: "mtb sampled reads"
+    datasets: [mtb_h37rv]
+    reads: data/samples/reads_mtb_h37rv.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+  - description: "lplantarum sampled reads"
+    datasets: [lplantarum]
+    reads: data/samples/reads_lplantarum.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+  - description: "pfalciparum sampled reads"
+    datasets: [pfalciparum_chr13]
+    reads: data/samples/reads_pfalciparum_chr13.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+  - description: "synthetic repeat reads"
+    datasets: [synthetic_rep_500kb]
+    reads: data/samples/reads_synthetic_repetitive.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+  - description: "sorghum sampled reads"
+    datasets: [sorghum]
+    reads: data/samples/reads_sorghum.fa
+    k: 15
+    band: 8
+    edit_threshold: 0
+
+repeats: 3

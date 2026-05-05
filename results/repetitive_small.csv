@@ -1,0 +1,16 @@
+config,dataset,op,rep,text_len,sa_build_ms,sa_bytes,rle_runs,rle_total_bytes,build_total_ms,peak_kb,pattern,label,count,query_ms,k,band,reads,candidates,verified_hits,cands_per_read,verif_rate_pct,approx_total_ms
+repetitive_small,phiX174,build,1,5388,0.300084,43104,3801,247129,1.26496,2096.0,,,,,,,,,,,,
+repetitive_small,phiX174,build,2,5388,0.299625,43104,3801,247129,1.154,2096.0,,,,,,,,,,,,
+repetitive_small,phiX174,build,3,5388,0.3,43104,3801,247129,1.15483,2096.0,,,,,,,,,,,,
+repetitive_small,phiX174,exact,1,,,,,,,,GAGTTTTATCGCTTCC,first 16 bp of phiX174,1,0.00425,,,,,,,,
+repetitive_small,phiX174,exact,2,,,,,,,,GAGTTTTATCGCTTCC,first 16 bp of phiX174,1,0.004292,,,,,,,,
+repetitive_small,phiX174,exact,3,,,,,,,,GAGTTTTATCGCTTCC,first 16 bp of phiX174,1,0.009959,,,,,,,,
+repetitive_small,phiX174,exact,1,,,,,,,,ACGT,4-mer present multiple times,19,0.0015,,,,,,,,
+repetitive_small,phiX174,exact,2,,,,,,,,ACGT,4-mer present multiple times,19,0.001834,,,,,,,,
+repetitive_small,phiX174,exact,3,,,,,,,,ACGT,4-mer present multiple times,19,0.001708,,,,,,,,
+repetitive_small,phiX174,exact,1,,,,,,,,ZZZZZZZ,absent pattern (should return 0),0,0.00025,,,,,,,,
+repetitive_small,phiX174,exact,2,,,,,,,,ZZZZZZZ,absent pattern (should return 0),0,5.0,,,,,,,,
+repetitive_small,phiX174,exact,3,,,,,,,,ZZZZZZZ,absent pattern (should return 0),0,5.0,,,,,,,,
+repetitive_small,phiX174,approx,1,,,,,,,,,,,,15,8,20,20,20,1.0,100.0,0.817875
+repetitive_small,phiX174,approx,2,,,,,,,,,,,,15,8,20,20,20,1.0,100.0,0.775958
+repetitive_small,phiX174,approx,3,,,,,,,,,,,,15,8,20,20,20,1.0,100.0,0.770292

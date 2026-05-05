@@ -1,0 +1,24 @@
+name: repetitive_small
+
+binary: ./build/suffixseed
+
+datasets:
+  - id: phiX174
+    fasta: data/samples/phiX174.fa
+    index_out: data/index/phiX174
+
+exact_queries:
+  - pattern: GAGTTTTATCGCTTCC
+    description: "first 16 bp of phiX174"
+  - pattern: ACGT
+    description: "4-mer present multiple times"
+  - pattern: ZZZZZZZ
+    description: "absent pattern (should return 0)"
+
+approx_queries:
+  reads: data/samples/reads_synthetic.fa
+  k: 15
+  band: 8
+  edit_threshold: 0
+
+repeats: 3
