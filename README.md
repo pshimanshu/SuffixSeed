@@ -227,6 +227,8 @@ reads.fa ──► extract k-mer seeds (non-overlapping, stride k)
 
 ## Architecture
 
+For a concise shareable overview of the implementation, see [`docs/architecture.md`](docs/architecture.md).
+
 ```
 suffixseed/
 ├── include/
